@@ -44,50 +44,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Railway_bridge,_Old_Bukit_Timah_Railway_Station,_Singapore.jpg"
   },
   {
-    "file": "img/gardens/gardens-1-day.jpg",
-    "place": "gardens",
-    "mode": "day",
-    "title": "Supertree Grove, Singapore.jpg",
-    "alt": "Supertree Grove rising above garden ponds and paths by day",
-    "author": "Haakon S. Krohn",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Singapore.jpg"
-  },
-  {
-    "file": "img/gardens/gardens-2-day.jpg",
-    "place": "gardens",
-    "mode": "day",
-    "title": "Supertree Grove, Gardens by the Bay, Singapore - 20140513-01.jpg",
-    "alt": "Supertrees seen across an open lawn on a sunny day at Gardens by the Bay",
-    "author": "Giorces",
-    "licence": "CC BY 2.5",
-    "licence_url": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20140513-01.jpg"
-  },
-  {
-    "file": "img/gardens/gardens-3-eve.jpg",
-    "place": "gardens",
-    "mode": "eve",
-    "title": "Gardens by the Bay at sunset1.jpg",
-    "alt": "Supertree silhouettes beside a conservatory dome against an orange sunset",
-    "author": "Robert Haandrikman",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_at_sunset1.jpg"
-  },
-  {
-    "file": "img/gardens/gardens-4-eve.jpg",
-    "place": "gardens",
-    "mode": "eve",
-    "title": "Gardens By the Bay at night.jpg",
-    "alt": "Supertree Grove lit red and gold at night",
-    "author": "Queye Imagery",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gardens_By_the_Bay_at_night.jpg"
-  },
-  {
     "file": "img/joo-chiat/joo-chiat-1-day.jpg",
     "place": "joo-chiat",
     "mode": "day",
@@ -174,5 +130,38 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Chinatown_at_night,_Singapore.jpg"
+  },
+  {
+    "file": "img/dairy-farm/dairy-farm-1-day.jpg",
+    "place": "dairy-farm",
+    "mode": "day",
+    "title": "Singapore Quarry in Dairy Farm Nature Park.jpg",
+    "alt": "Singapore Quarry lake below a granite cliff and forest at Dairy Farm Nature Park",
+    "author": "Wzhkevin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Singapore_Quarry_in_Dairy_Farm_Nature_Park.jpg"
+  },
+  {
+    "file": "img/dairy-farm/dairy-farm-2-day.jpg",
+    "place": "dairy-farm",
+    "mode": "day",
+    "title": "Dairy Farm Nature Park 1.jpg",
+    "alt": "Paved path through tall secondary forest at Dairy Farm Nature Park",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dairy_Farm_Nature_Park_1.jpg"
+  },
+  {
+    "file": "img/dairy-farm/dairy-farm-3-day.jpg",
+    "place": "dairy-farm",
+    "mode": "day",
+    "title": "Dairy Farm Nature Park 3.jpg",
+    "alt": "Leaf-covered forest trail at Dairy Farm Nature Park",
+    "author": "Mx. Granger",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dairy_Farm_Nature_Park_3.jpg"
   }
 ]
