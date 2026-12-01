@@ -88,6 +88,21 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
 .refs{font-size:13px;margin:6px 0 0;padding-left:18px}
 .refs li{margin:4px 0}
 .refs a{color:#2a5db0}
+/* photo strip */
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px 20px 2px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.ph{flex:0 0 86%;min-width:0;margin:0;scroll-snap-align:start}
+.ph.off{display:none}
+.ph .fr{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e9e1d1}
+.ph .fr svg{position:absolute;inset:0;width:100%;height:100%}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph img.bad{display:none}
+.ph figcaption{font-size:11.5px;color:var(--mute);padding:5px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph figcaption a{color:inherit}
+.cred{margin-top:16px}
+.cred small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.cred .refs{padding-left:0;list-style:none}
+.cred .refs li{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -148,6 +163,7 @@ var PL=[
  verify:"2027 light-up and bazaar dates are not announced yet.",
  refs:[["Chinatown at night (Commons category)","https://commons.wikimedia.org/wiki/Category:Chinatown,_Singapore,_at_night"],["Chinese New Year market (Calvin Teo, CC BY-SA 2.5)","https://commons.wikimedia.org/wiki/File:Chinese_New_Year_market.jpg"]]}
 ];
+var PHOTOS=[["img/haw-par-villa/haw-par-villa-1-day.jpg","haw-par-villa","day","Sculpture terraces and pavilions inside the Haw Par Villa entrance","Orderinchaos","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Haw_Par_Villa_-_entrance_2.jpg","Haw Par Villa - entrance 2.jpg"],["img/haw-par-villa/haw-par-villa-2-day.jpg","haw-par-villa","day","Rock grottoes and figure sculptures at Haw Par Villa under a cloudy sky","LN9267","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Haw_Par_Villa_13-05-2024(63).jpg","Haw Par Villa 13-05-2024(63).jpg"],["img/haw-par-villa/haw-par-villa-3-day.jpg","haw-par-villa","day","Tree-lined main path at Haw Par Villa leading to an ornamental gate","Jameslee 1993","CC0","http://creativecommons.org/publicdomain/zero/1.0/deed.en","https://commons.wikimedia.org/wiki/File:Entrance_of_Haw_Par_Villa.JPG","Entrance of Haw Par Villa.JPG"],["img/haw-par-villa/haw-par-villa-4-eve.jpg","haw-par-villa","eve","Haw Par Villa's ornamental gate in early-evening light","Jnzl's Photos","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Grand_gate_at_entrance_of_Haw_Par_Villa_(14607384648).jpg","Grand gate at entrance of Haw Par Villa (14607384648).jpg"],["img/rail-corridor/rail-corridor-1-day.jpg","rail-corridor","day","Upper Bukit Timah steel truss bridge with old rails on the Rail Corridor","LN9267","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Rail_Corridor_-_Upper_Bukit_Timah_Truss_Bridge_07-08-2025(1).jpg","Rail Corridor - Upper Bukit Timah Truss Bridge 07-08-2025(1).jpg"],["img/rail-corridor/rail-corridor-2-day.jpg","rail-corridor","day","Restored Bukit Timah Railway Station building with the heritage rail lawn","Kok Ah Pek","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:BukitTimahRailwayStation2.jpg","BukitTimahRailwayStation2.jpg"],["img/rail-corridor/rail-corridor-3-eve.jpg","rail-corridor","eve","Yellow rail trolley on the tracks by Bukit Timah Railway Station in the evening","Sgconlaw","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Old_Bukit_Timah_Railway_Station,_Singapore_-_02.jpg","Old Bukit Timah Railway Station, Singapore - 02.jpg"],["img/rail-corridor/rail-corridor-4-eve.jpg","rail-corridor","eve","Steel railway truss bridge silhouetted against an evening sky","Sgconlaw","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Railway_bridge,_Old_Bukit_Timah_Railway_Station,_Singapore.jpg","Railway bridge, Old Bukit Timah Railway Station, Singapore.jpg"],["img/gardens/gardens-1-day.jpg","gardens","day","Supertree Grove rising above garden ponds and paths by day","Haakon S. Krohn","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Singapore.jpg","Supertree Grove, Singapore.jpg"],["img/gardens/gardens-2-day.jpg","gardens","day","Supertrees seen across an open lawn on a sunny day at Gardens by the Bay","Giorces","CC BY 2.5","https://creativecommons.org/licenses/by/2.5","https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20140513-01.jpg","Supertree Grove, Gardens by the Bay, Singapore - 20140513-01.jpg"],["img/gardens/gardens-3-eve.jpg","gardens","eve","Supertree silhouettes beside a conservatory dome against an orange sunset","Robert Haandrikman","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay_at_sunset1.jpg","Gardens by the Bay at sunset1.jpg"],["img/gardens/gardens-4-eve.jpg","gardens","eve","Supertree Grove lit red and gold at night","Queye Imagery","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Gardens_By_the_Bay_at_night.jpg","Gardens By the Bay at night.jpg"],["img/joo-chiat/joo-chiat-1-day.jpg","joo-chiat","day","Pastel Peranakan terrace houses on Koon Seng Road in soft morning light","Sharon Hahn Darlin","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Koon_Seng_Heritage_Houses,_Singapore_5_December_2024_-_3.jpg","Koon Seng Heritage Houses, Singapore 5 December 2024 - 3.jpg"],["img/joo-chiat/joo-chiat-2-day.jpg","joo-chiat","day","Row of pastel Peranakan houses with ornate facades on Koon Seng Road","Photograph by Mike Peel (www.mikepeel.net)","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:At_Singapore_2023_015.jpg","At Singapore 2023 015.jpg"],["img/joo-chiat/joo-chiat-3-eve.jpg","joo-chiat","eve","Koon Seng Road's colourful Peranakan houses in late-afternoon light","Firzafp","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:The_Colourful_Peranakan_Houses_of_Koon_Seng_Road_-_Singapore_(14_July_%2724)_01.jpg","The Colourful Peranakan Houses of Koon Seng Road - Singapore (14 July '24) 01.jpg"],["img/joo-chiat/joo-chiat-4-eve.jpg","joo-chiat","eve","Shophouses at the Joo Chiat Road and East Coast Road junction in early evening","S5A-0043","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Joo_Chiat_Road_%26_East_Coast_Road_Intersection_2026-11-17.jpg","(SGP-Singapore) Joo Chiat Road & East Coast Road Intersection 2026-11-17.jpg"],["img/chinatown/chinatown-1-day.jpg","chinatown","day","Buddha Tooth Relic Temple on South Bridge Road under a blue sky","Jakub Hałun","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Buddha_Tooth_Relic_Temple,_Singapore,_20240122_0810_2924_01.jpg","Buddha Tooth Relic Temple, Singapore, 20240122 0810 2924 01.jpg"],["img/chinatown/chinatown-2-day.jpg","chinatown","day","Pagoda Street shophouses and stalls by day, with Sri Mariamman Temple at left","R Shanmuga Sundaram","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Pagoda_Street_and_Sri_Mariamman_Temple,_Singapore_-_20101102.jpg","Pagoda Street and Sri Mariamman Temple, Singapore - 20101102.jpg"],["img/chinatown/chinatown-3-eve.jpg","chinatown","eve","Chinatown shophouse rooftops and city skyline at blue hour","Zexsen Xie","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Chinatown_sunset.jpg","Chinatown sunset.jpg"],["img/chinatown/chinatown-4-eve.jpg","chinatown","eve","Lantern-lit Chinatown street with outdoor dining at dusk","Maksym Kozlenko","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Chinatown_at_night,_Singapore.jpg","Chinatown at night, Singapore.jpg"]];
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
@@ -166,6 +182,22 @@ function modeHtml(p,m,on){
   return '<div class="mode'+(on?' on':'')+'" data-m="'+(m===p.day?'day':'eve')+'"><div class="win"><b>'+esc(m.win)+'</b><span>about 2 hours</span></div><div class="why">'+esc(m.why)+'</div><div class="map">'+mapSvg(m.stops.length,p.c)+'</div><ol class="stops">'+m.stops.map(function(s,i){return '<li><span class="pin" style="background:'+p.c+'">'+(i+1)+'</span><div><div class="tm">'+esc(s[0])+'</div><div class="nm">'+esc(s[1])+'</div><div class="ad">'+esc(s[2])+'</div></div></li>'}).join("")+'</ol><div class="shots">'+m.shots.map(function(s,i){return '<span class="shot" style="background:'+(i%2?p.c2:p.c)+'">'+esc(s)+'</span>'}).join("")+'</div></div>';
 }
 
+function photosFor(id){return PHOTOS.filter(function(f){return f[1]===id})}
+function galHtml(p){
+  var ph=photosFor(p.id);if(!ph.length)return "";
+  return '<div class="gal">'+ph.map(function(f){return '<figure class="ph" data-m="'+f[2]+'"><div class="fr">'+SCENES[p.sc]+'<img src="'+esc(f[0])+'" alt="'+esc(f[3])+'" loading="lazy" decoding="async" width="1200" height="750"></div><figcaption><a href="'+esc(f[7])+'" target="_blank" rel="noopener">Photo: '+esc(f[4])+', '+esc(f[5])+'</a></figcaption></figure>'}).join("")+'</div>';
+}
+function credHtml(p){
+  var ph=photosFor(p.id);if(!ph.length)return "";
+  return '<div class="cred"><small style="color:'+p.c2+'">Photo credits</small><ul class="refs">'+ph.map(function(f){return '<li><a href="'+esc(f[7])+'" target="_blank" rel="noopener">'+esc(f[8])+'</a>, by '+esc(f[4])+', '+(f[6]?'<a href="'+esc(f[6])+'" target="_blank" rel="noopener">'+esc(f[5])+'</a>':esc(f[5]))+'</li>'}).join("")+'</ul></div>';
+}
+function setGal(root,mode){
+  var g=root.querySelector(".gal");if(!g)return;
+  var figs=g.querySelectorAll(".ph"),any=false,k;
+  for(k=0;k<figs.length;k++)if(figs[k].getAttribute("data-m")===mode)any=true;
+  for(k=0;k<figs.length;k++)figs[k].classList.toggle("off",any&&figs[k].getAttribute("data-m")!==mode);
+  g.scrollLeft=0;
+}
 var pages=[];
 var tiles=PL.map(function(p){return '<button class="tile" data-go="'+p.id+'"><div class="th" style="background:'+p.c+'">'+SCENES[p.sc]+'</div><b>'+esc(p.name)+'</b><span>'+esc(p.mrt)+'</span><span class="tg">'+esc(p.tag)+'</span></button>'}).join("");
 pages.push({id:"cover",label:"Home",c:"#0e1a2b",html:'<div class="in cover"><div class="art" style="height:26dvh;min-height:170px">'+COVER+'</div><div class="tx"><div class="kick" style="color:#f3b36a">Photowalk guide</div><h1>Singapore Photowalks</h1><p>Easy walks of about 2 hours. Tap one to explore.</p><div class="toc">'+tiles+'</div><p class="leg" style="color:#b9c6da">Weekend walks. Day starts from 10am. Evening runs through golden hour and blue hour, with sunset around 7:10pm.</p></div></div>'});
@@ -174,14 +206,18 @@ PL.forEach(function(p){
   var stats='<div class="stats"><div class="stat"><small>Length</small><b>About 2 hrs</b></div><div class="stat"><small>Effort</small><b>'+esc(p.effort)+'</b></div><div class="stat"><small>Rain</small><b>'+esc(p.rain)+'</b></div></div>'+(p.flag?'<div class="flag">'+esc(p.flag)+'</div>':'');
   var tog=p.eve?'<div class="tog"><button class="on" data-mode="day" data-pid="'+p.id+'">Day</button><button data-mode="eve" data-pid="'+p.id+'">Evening</button></div>':'<div class="tog"><button class="on" data-mode="day" data-pid="'+p.id+'">Day</button></div>';
   var modes=modeHtml(p,p.day,true)+(p.eve?modeHtml(p,p.eve,false):'');
-  var extra=(p.evnote?'<div class="note">'+esc(p.evnote)+'</div>':'')+'<div class="prac"><div><small style="color:'+p.c2+'">Getting there</small>'+esc(p.go)+'</div><div><small style="color:'+p.c2+'">If it rains</small>'+esc(p.rainp)+'</div><div><small style="color:'+p.c2+'">Eat</small>'+esc(p.eat)+'</div></div>'+(p.verify?'<div class="warn">'+esc(p.verify)+'</div>':'')+'<ul class="refs">'+p.refs.map(function(r){return '<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+esc(r[0])+'</a></li>'}).join("")+'</ul>';
-  pages.push({id:p.id,label:p.short,c:p.c,html:'<div class="in" data-pid="'+p.id+'"><div class="art">'+SCENES[p.sc]+'</div><div class="band" style="background:linear-gradient(180deg,'+p.c+','+p.c2+')"><div class="kick" style="opacity:.85">Walk</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.tag)+'</p>'+stats+'</div><div class="body">'+tog+modes+extra+'</div></div>'});
+  var extra=(p.evnote?'<div class="note">'+esc(p.evnote)+'</div>':'')+'<div class="prac"><div><small style="color:'+p.c2+'">Getting there</small>'+esc(p.go)+'</div><div><small style="color:'+p.c2+'">If it rains</small>'+esc(p.rainp)+'</div><div><small style="color:'+p.c2+'">Eat</small>'+esc(p.eat)+'</div></div>'+(p.verify?'<div class="warn">'+esc(p.verify)+'</div>':'')+credHtml(p);
+  pages.push({id:p.id,label:p.short,c:p.c,html:'<div class="in" data-pid="'+p.id+'"><div class="art">'+SCENES[p.sc]+'</div><div class="band" style="background:linear-gradient(180deg,'+p.c+','+p.c2+')"><div class="kick" style="opacity:.85">Walk</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.tag)+'</p>'+stats+'</div>'+galHtml(p)+'<div class="body">'+tog+modes+extra+'</div></div>'});
 });
 
-pages.push({id:"checks",label:"Checks",c:"#fbf6ec",html:'<div class="in"><div class="pad"><div class="kick" style="color:var(--mute)">Before you go</div><h2 style="font-size:32px;font-weight:800;margin-top:6px">Quick checks</h2><ul class="chk"><li>Gardens passes: what they cover, valid days, tripods</li><li>Haw Par Villa: opening hours and evening lighting</li><li>Rail Corridor: leave by dusk, it is not lit at night</li><li>Chinatown 2027 light-up dates: not yet announced</li><li>Eateries: check opening hours before you go</li><li>Rain is likely in January: bring a cover for your camera</li></ul><p class="leg">Place art is drawn for this guide. Photo links go to Wikimedia Commons, so check each photo page for its licence before reusing.</p></div></div>'});
+pages.push({id:"checks",label:"Checks",c:"#fbf6ec",html:'<div class="in"><div class="pad"><div class="kick" style="color:var(--mute)">Before you go</div><h2 style="font-size:32px;font-weight:800;margin-top:6px">Quick checks</h2><ul class="chk"><li>Gardens passes: what they cover, valid days, tripods</li><li>Haw Par Villa: opening hours and evening lighting</li><li>Rail Corridor: leave by dusk, it is not lit at night</li><li>Chinatown 2027 light-up dates: not yet announced</li><li>Eateries: check opening hours before you go</li><li>Rain is likely in January: bring a cover for your camera</li></ul><p class="leg">Place art is drawn for this guide. Photos are from Wikimedia Commons, credited under each image with their licence.</p></div></div>'});
 
 var book=document.getElementById("book"),strip=document.getElementById("strip");
 book.innerHTML=pages.map(function(p){return '<section class="pg" id="p-'+p.id+'">'+p.html+'</section>'}).join("");
+book.querySelectorAll(".in[data-pid]").forEach(function(r){setGal(r,"day")});
+book.querySelectorAll(".ph img").forEach(function(im){
+  im.addEventListener("error",function(){im.classList.add("bad")});
+});
 strip.innerHTML=pages.map(function(p,i){return '<button class="chip" data-i="'+i+'">'+esc(p.label)+'</button>'}).join("");
 var cur=-1;
 function idx(id){for(var i=0;i<pages.length;i++)if(pages[i].id===id)return i;return -1}
@@ -211,7 +247,8 @@ document.addEventListener("click",function(e){
   var m=e.target.closest("[data-mode]");
   if(m){var root=m.closest(".in"),mode=m.getAttribute("data-mode");
     root.querySelectorAll(".tog button").forEach(function(b){b.classList.toggle("on",b===m)});
-    root.querySelectorAll(".mode").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-m")===mode)})}
+    root.querySelectorAll(".mode").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-m")===mode)});
+    setGal(root,mode)}
 });
 window.addEventListener("resize",function(){go(cur<0?0:cur,false)});
 window.addEventListener("hashchange",function(){var i=idx((location.hash||"").slice(1));if(i>-1&&i!==cur)go(i,true)});
