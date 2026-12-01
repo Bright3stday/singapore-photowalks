@@ -93,6 +93,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
 .gal::-webkit-scrollbar{display:none}
 .ph{flex:0 0 86%;min-width:0;margin:0;scroll-snap-align:start}
 .ph.off{display:none}
+.art img.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art img.hero.bad,.art img.hero.bad+.hcred{display:none}
+.hcred{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);font-size:11px;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:3px 9px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph .fr{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e9e1d1}
 .ph .fr svg{position:absolute;inset:0;width:100%;height:100%}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -182,8 +185,9 @@ function modeHtml(p,m,on){
 }
 
 function photosFor(id){return PHOTOS.filter(function(f){return f[1]===id})}
+function heroImg(p){var f=photosFor(p.id)[0];return f?'<img class="hero" src="'+esc(f[0])+'" alt="'+esc(f[3])+'" decoding="async"><a class="hcred" href="'+esc(f[7])+'" target="_blank" rel="noopener">Photo: '+esc(f[4])+', '+esc(f[5])+'</a>':''}
 function galHtml(p){
-  var ph=photosFor(p.id);if(!ph.length)return "";
+  var ph=photosFor(p.id).slice(1);if(!ph.length)return "";
   return '<div class="gal">'+ph.map(function(f){return '<figure class="ph" data-m="'+f[2]+'"><div class="fr">'+SCENES[p.sc]+'<img src="'+esc(f[0])+'" alt="'+esc(f[3])+'" loading="lazy" decoding="async" width="1200" height="750"></div><figcaption><a href="'+esc(f[7])+'" target="_blank" rel="noopener">Photo: '+esc(f[4])+', '+esc(f[5])+'</a></figcaption></figure>'}).join("")+'</div>';
 }
 function credHtml(p){
@@ -206,7 +210,7 @@ PL.forEach(function(p){
   var tog=p.eve?'<div class="tog"><button class="on" data-mode="day" data-pid="'+p.id+'">Day</button><button data-mode="eve" data-pid="'+p.id+'">Evening</button></div>':'<div class="tog"><button class="on" data-mode="day" data-pid="'+p.id+'">Day</button></div>';
   var modes=modeHtml(p,p.day,true)+(p.eve?modeHtml(p,p.eve,false):'');
   var extra=(p.evnote?'<div class="note">'+esc(p.evnote)+'</div>':'')+'<div class="prac"><div><small style="color:'+p.c2+'">Getting there</small>'+esc(p.go)+'</div><div><small style="color:'+p.c2+'">If it rains</small>'+esc(p.rainp)+'</div><div><small style="color:'+p.c2+'">Eat</small>'+esc(p.eat)+'</div></div>'+(p.verify?'<div class="warn">'+esc(p.verify)+'</div>':'')+credHtml(p);
-  pages.push({id:p.id,label:p.short,c:p.c,html:'<div class="in" data-pid="'+p.id+'"><div class="art">'+SCENES[p.sc]+'</div><div class="band" style="background:linear-gradient(180deg,'+p.c+','+p.c2+')"><div class="kick" style="opacity:.85">Walk</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.tag)+'</p>'+stats+'</div>'+galHtml(p)+'<div class="body">'+tog+modes+extra+'</div></div>'});
+  pages.push({id:p.id,label:p.short,c:p.c,html:'<div class="in" data-pid="'+p.id+'"><div class="art">'+SCENES[p.sc]+heroImg(p)+'</div><div class="band" style="background:linear-gradient(180deg,'+p.c+','+p.c2+')"><div class="kick" style="opacity:.85">Walk</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.tag)+'</p>'+stats+'</div>'+galHtml(p)+'<div class="body">'+tog+modes+extra+'</div></div>'});
 });
 
 pages.push({id:"checks",label:"Checks",c:"#fbf6ec",html:'<div class="in"><div class="pad"><div class="kick" style="color:var(--mute)">Before you go</div><h2 style="font-size:32px;font-weight:800;margin-top:6px">Quick checks</h2><ul class="chk"><li>Dairy Farm: out by 7pm, quarry closes 6:30pm, education centre shut on Mondays</li><li>Rail Corridor: leave by dusk, it is not lit at night</li><li>Chinatown 2027 light-up dates: not yet announced</li><li>Eateries: check opening hours before you go</li><li>Rain is likely in January: bring a cover for your camera</li></ul><p class="leg">Place art is drawn for this guide. Photos are from Wikimedia Commons, credited under each image with their licence.</p></div></div>'});
@@ -214,7 +218,7 @@ pages.push({id:"checks",label:"Checks",c:"#fbf6ec",html:'<div class="in"><div cl
 var book=document.getElementById("book"),strip=document.getElementById("strip");
 book.innerHTML=pages.map(function(p){return '<section class="pg" id="p-'+p.id+'">'+p.html+'</section>'}).join("");
 book.querySelectorAll(".in[data-pid]").forEach(function(r){setGal(r,"day")});
-book.querySelectorAll(".ph img").forEach(function(im){
+book.querySelectorAll(".ph img,.art img").forEach(function(im){
   im.addEventListener("error",function(){im.classList.add("bad")});
 });
 strip.innerHTML=pages.map(function(p,i){return '<button class="chip" data-i="'+i+'">'+esc(p.label)+'</button>'}).join("");
